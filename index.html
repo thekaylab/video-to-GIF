@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="동영상을 손쉽게 고품질 GIF 애니메이션으로 변환하세요. 10초 초과 영상도 자동으로 요약하여 GIF로 만들어줍니다.">
+    <title>Video to GIF - Animate Your Motion</title>
+    <!-- Google Fonts: Outfit, Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="app-header">
+        <div class="header-container">
+            <div class="logo-wrapper">
+                <img src="assets/kay_lab_logo_transparent.png" alt="Kay Lab Logo" class="header-logo" id="header-logo-img">
+            </div>
+            <div class="header-actions">
+                <button type="button" id="theme-toggle-btn" class="theme-toggle-btn" aria-label="테마 전환">
+                    <!-- Sun Icon (Shows in dark mode to switch to light) -->
+                    <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 9H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m12.728 0l-.707-.707M6.343 6.343l-.707-.707m12.728 12.728A9 9 0 115.636 5.636m12.728 12.728L12 12" />
+                    </svg>
+                    <!-- Moon Icon (Shows in light mode to switch to dark) -->
+                    <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+                    </svg>
+                </button>
+                <div class="header-title" id="header-title-text">Video to GIF</div>
+            </div>
+        </div>
+    </header>
+
+    <main class="app-main">
+        <section class="hero-section">
+            <h1 class="hero-title" id="main-hero-title">Animate Your Motion</h1>
+            <p class="hero-subtitle" id="main-hero-subtitle">Create smooth, beautiful GIF animations from your favorite video clips.</p>
+        </section>
+
+        <section class="upload-section">
+            <div class="upload-card" id="drop-zone">
+                <div class="upload-icon-wrapper">
+                    <!-- SVG Upload Icon -->
+                    <svg class="upload-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
+                    </svg>
+                </div>
+                <h3 class="upload-text">동영상을 드래그 앤 드롭 하거나</h3>
+                <button type="button" class="upload-btn" id="upload-trigger-btn">파일 선택하기</button>
+                <input type="file" id="file-input" accept="video/*" multiple class="hidden-file-input">
+                
+                <div class="upload-info">
+                    <span class="info-tag">권장 용량 100MB 이하</span>
+                    <span class="info-divider">|</span>
+                    <span class="info-desc">10초 초과 동영상은 전체 구간을 요약(Time-lapse)하여 스마트 변환됩니다.</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="list-section">
+            <div class="list-container">
+                <h2 class="section-title">변환 목록</h2>
+                <div class="file-list" id="file-list">
+                    <!-- Dynamic task cards will be appended here via JavaScript -->
+                    <div class="empty-state" id="empty-state-msg">
+                        <p>변환할 동영상을 업로드하면 여기에 목록이 나타납니다.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="app-footer">
+        <p>&copy; 2026 Kay Lab. All rights reserved. Powered by gifenc.</p>
+    </footer>
+
+    <!-- App Main Script (ESM) -->
+    <script type="module" src="app.js"></script>
+</body>
+</html>
